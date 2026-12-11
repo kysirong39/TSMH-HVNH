@@ -17,8 +17,10 @@ import {
   GLOBAL_TREND_PILLARS,
   PAYMENT_VOLUME_DATA,
   STABLECOIN_FORECAST_DATA,
+  STABLECOIN_RESERVE_MODELS,
   TOKENIZATION_BCG_DATA,
 } from '../data/presentationData';
+import CaseStudyDemoLab from './CaseStudyDemoLab';
 
 const TOKENIZATION_SERIES = [
   { key: 'otherFinancial', name: 'Tài sản tài chính khác', color: '#22C55E', val2030: '$3.0T' },
@@ -383,6 +385,39 @@ export default function Section2Trends() {
               <p className="mt-4 pt-3 border-t border-[#DAE4E3] text-[11px] text-[#4A6361]">
                 Nguồn: Citi Global Insights · Visual Capitalist (2030F Cơ sở: $648B + $518B + $702B ≈ $1,9T; Lạc quan: $1,6T + $1,3T + $1,1T = $4T).
               </p>
+            </div>
+          </div>
+
+          {/* Expert Stablecoin Reserve Models & Organic Volume Note */}
+          <div className="bg-[#F8FAFA] border border-[#DAE4E3] rounded-xl p-6 space-y-5">
+            <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-2 pb-4 border-b border-[#DAE4E3]">
+              <div>
+                <div className="font-mono text-xs font-semibold text-[#006B68]">
+                  Phân tích chuyên sâu · Quản trị rủi ro Stablecoin
+                </div>
+                <h4 className="mt-1 font-display text-lg font-bold text-[#042E2D]">
+                  4 cơ chế bảo chứng Stablecoin và lưu ý khi đọc số liệu giao dịch
+                </h4>
+              </div>
+              <span className="text-xs text-[#4A6361]">
+                Lưu ý: Tổng khối lượng on-chain ($18,4T) bao gồm cả giao dịch tự động/arbitrage
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {STABLECOIN_RESERVE_MODELS.map((model) => (
+                <div key={model.type} className="p-4 rounded-xl bg-white border border-[#DAE4E3] space-y-2">
+                  <div className="font-display text-sm font-bold text-[#042E2D]">{model.type}</div>
+                  <div className="font-mono text-[11px] text-[#006B68] font-semibold">
+                    Tiêu biểu: {model.examples}
+                  </div>
+                  <p className="text-xs text-[#364F4D] leading-relaxed">
+                    <strong>Bảo chứng:</strong> {model.collateral}
+                  </p>
+                  <p className="text-xs text-[#4A6361] leading-relaxed pt-1 border-t border-[#EBF0F0]">
+                    <strong>Rủi ro:</strong> {model.riskProfile}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -756,6 +791,21 @@ export default function Section2Trends() {
                     ))}
                   </ul>
                 </div>
+
+                {/* Expert Technical & VN Bank Takeaway Footer */}
+                <div className="mt-4 pt-4 border-t border-[#DAE4E3] space-y-2 text-xs">
+                  <div>
+                    <span className="font-semibold text-[#042E2D]">Kiến trúc: </span>
+                    <span className="text-[#4A6361]">{item.techStack}</span>
+                  </div>
+                  <div>
+                    <span className="font-semibold text-[#042E2D]">Hiệu năng: </span>
+                    <span className="text-[#4A6361]">{item.settlementSpeed}</span>
+                  </div>
+                  <div className="p-2.5 rounded-lg bg-white border border-[#E2ECEB] text-[#006B68]">
+                    <strong>Gợi ý cho NHTM VN:</strong> {item.vnBankTakeaway}
+                  </div>
+                </div>
               </div>
             ))}
           </div>
@@ -766,6 +816,9 @@ export default function Section2Trends() {
               <strong>Tổng hợp đến 2026 (McKinsey &amp; Co dự báo RWA đạt ~2 nghìn tỷ USD vào 2030):</strong> Blockchain đã chuyển mình từ thử nghiệm sang hạ tầng thực tế của các định chế tài chính toàn cầu, giúp xử lý giao dịch tức thời 24/7 (&lt;10 giây), giảm <strong>40–70% chi phí</strong> và giải phóng nguồn vốn lưu động.
             </p>
           </div>
+
+          {/* Live Interactive Case Study Demo Lab */}
+          <CaseStudyDemoLab />
         </div>
       </div>
     </section>

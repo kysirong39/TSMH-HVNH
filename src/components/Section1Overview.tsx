@@ -19,6 +19,7 @@ import {
   BLOCKCHAIN_6_TRAITS,
   BLOCKCHAIN_7_STEPS,
   BLOCKCHAIN_MODELS,
+  CONSENSUS_COMPARISON,
   CORE_PRODUCTS,
   DEFI_MODULES,
   DEPIN_PILLARS,
@@ -638,6 +639,42 @@ export default function Section1Overview() {
                 <span className="text-[#4A6361] mt-0.5 block">{m.summaryPick}</span>
               </button>
             ))}
+          </div>
+
+          {/* Expert Consensus Mechanism Comparison for Banking MIS */}
+          <div className="mt-6 pt-6 border-t border-[#DAE4E3] space-y-4">
+            <div>
+              <div className="font-mono text-xs font-semibold text-[#006B68]">
+                Góc nhìn chuyên sâu kiến trúc · Cơ chế Đồng thuận (Consensus)
+              </div>
+              <h4 className="mt-1 font-display text-lg font-bold text-[#042E2D]">
+                Vì sao mạng Ngân hàng ưu tiên PBFT / Raft / QBFT thay vì Proof of Work?
+              </h4>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b border-[#DAE4E3] text-[#4A6361]">
+                    <th className="py-2.5 pr-4 font-semibold">Cơ chế đồng thuận</th>
+                    <th className="py-2.5 pr-4 font-semibold">Nền tảng tiêu biểu</th>
+                    <th className="py-2.5 pr-4 font-semibold">Tính cuối cùng (Finality)</th>
+                    <th className="py-2.5 pr-4 font-semibold">Thông lượng</th>
+                    <th className="py-2.5 font-semibold">Mức độ phù hợp với Ngân hàng</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#EBF0F0] text-[#0F2423]">
+                  {CONSENSUS_COMPARISON.map((row) => (
+                    <tr key={row.name}>
+                      <td className="py-3 pr-4 font-semibold text-[#042E2D] whitespace-nowrap">{row.name}</td>
+                      <td className="py-3 pr-4 text-[#4A6361]">{row.usedBy}</td>
+                      <td className="py-3 pr-4 font-mono text-xs text-[#006B68] whitespace-nowrap">{row.finality}</td>
+                      <td className="py-3 pr-4 font-mono text-xs tabular-nums whitespace-nowrap">{row.throughput}</td>
+                      <td className="py-3 text-[#364F4D] leading-relaxed">{row.bankSuitability}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
 

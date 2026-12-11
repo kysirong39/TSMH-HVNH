@@ -1,4 +1,5 @@
-export const SOURCE_PDF_PATH = `${import.meta.env.BASE_URL}assets/aistudio/4._T_i_s_n_m__ho__v___ng_d_ng_trong_ng_n_h_ng_-_Di_n_gi__Nguy_n_Th_nh_Long_-_Ph__tr__ng_ph_ng_CNTT_-_Trung_t_m_AI_____i_m_i_s_ng_t_o_d987f2cb.pdf`;
+const BASE_URL = (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? './';
+export const SOURCE_PDF_PATH = `${BASE_URL}assets/aistudio/4._T_i_s_n_m__ho__v___ng_d_ng_trong_ng_n_h_ng_-_Di_n_gi__Nguy_n_Th_nh_Long_-_Ph__tr__ng_ph_ng_CNTT_-_Trung_t_m_AI_____i_m_i_s_ng_t_o_d987f2cb.pdf`;
 
 export const PRESENTATION_META = {
   title: 'Blockchain & Tài sản mã hóa và Tiềm năng ứng dụng cho các Ngân hàng Việt Nam',
@@ -612,12 +613,88 @@ export const GLOBAL_TREND_PILLARS = [
   },
 ];
 
+export const CONSENSUS_COMPARISON = [
+  {
+    name: 'Proof of Work (PoW)',
+    usedBy: 'Bitcoin',
+    finality: '~60 phút (6 khối)',
+    throughput: '~7 TPS',
+    energy: 'Rất cao (đào phần cứng ASIC)',
+    bankSuitability: 'Không phù hợp vận hành nghiệp vụ lõi ngân hàng; chủ yếu dùng như tài sản lưu trữ giá trị / lưu ký (Custody).',
+  },
+  {
+    name: 'Proof of Stake (PoS)',
+    usedBy: 'Ethereum, Solana, Polkadot',
+    finality: '0,4 giây – 12 phút',
+    throughput: '30 – 4.000+ TPS',
+    energy: 'Thấp (giảm >99,9% so với PoW)',
+    bankSuitability: 'Phù hợp phát hành Stablecoin công khai, quỹ RWA token hóa (BlackRock BUIDL trên Ethereum) và thanh toán L2.',
+  },
+  {
+    name: 'PBFT / Raft / QBFT (Permissioned)',
+    usedBy: 'Hyperledger Fabric, R3 Corda, Kinexys, Contour',
+    finality: 'Tức thời (<1–3 giây, không phân nhánh)',
+    throughput: '1.000 – 10.000+ TPS',
+    energy: 'Rất thấp (hạ tầng máy chủ tổ chức)',
+    bankSuitability: 'Lựa chọn tối ưu cho liên minh ngân hàng (L/C số, Wholesale CBDC, thanh toán ngân quỹ 24/7 và eKYC liên ngân hàng).',
+  },
+];
+
+export const STABLECOIN_RESERVE_MODELS = [
+  {
+    type: 'Bảo chứng bằng Tiền pháp định (Fiat-backed)',
+    examples: 'USDC, USDT, PYUSD',
+    collateral: '100% tiền mặt, tín phiếu Kho bạc Mỹ ngắn hạn (T-Bills) và Repo qua đêm.',
+    riskProfile: 'Rủi ro công nghệ thấp; phụ thuộc kiểm toán dự trữ (Proof of Reserve) & giấy phép tổ chức phát hành (GENIUS Act, HKMA).',
+  },
+  {
+    type: 'Bảo chứng bằng Hàng hóa / Vàng (Commodity-backed)',
+    examples: 'PAXG, XAUt',
+    collateral: 'Vàng vật chất chuẩn LBMA lưu ký trong kho bảo mật độc lập.',
+    riskProfile: 'Phù hợp đa dạng hóa tài sản phòng hộ lạm phát, đòi hỏi giám định vật lý định kỳ và lưu ký minh bạch.',
+  },
+  {
+    type: 'Bảo chứng vượt mức bằng Crypto (Crypto-collateralized)',
+    examples: 'DAI / USDS',
+    collateral: 'Tài sản số & RWA thế chấp vượt mức (thường >150%) trên Smart Contract.',
+    riskProfile: 'Minh bạch 100% on-chain, nhưng chịu rủi ro biến động thanh lý khi thị trường giảm mạnh.',
+  },
+  {
+    type: 'Thuật toán không tài sản đảm bảo (Algorithmic)',
+    examples: 'Mô hình UST cũ (đã sụp đổ 2022)',
+    collateral: 'Không có tài sản thực bảo chứng đầy đủ; dựa vào cơ chế cung–cầu token nội bộ.',
+    riskProfile: 'Rủi ro mất neo (de-peg) cực cao — bị cấm hoặc hạn chế nghiêm ngặt trong hầu hết khung pháp lý (MiCA, GENIUS Act).',
+  },
+];
+
+export const NQ05_COMPLIANCE_PILLARS = [
+  {
+    title: 'Kiểm soát cấp phép có chọn lọc',
+    detail: 'Bộ Tài chính cấp phép tối đa 5 Tổ chức Cung cấp dịch vụ TSMH trong 5 năm thí điểm (2025–2030), yêu cầu năng lực tài chính, hạ tầng CNTT an toàn cấp độ cao và quy trình quản trị rủi ro chuẩn mực.',
+  },
+  {
+    title: 'Tách bạch tài sản & Lưu ký an toàn',
+    detail: 'Tài sản mã hóa của nhà đầu tư phải được hạch toán tách bạch hoàn toàn khỏi tài sản của tổ chức vận hành sàn, sử dụng ví lạnh/ví đa chữ ký và hạ tầng HSM/MPC đạt chuẩn quốc tế.',
+  },
+  {
+    title: 'Kiểm soát dòng tiền VNĐ qua Ngân hàng được phép',
+    detail: 'Nhà đầu tư nước ngoài bắt buộc mở và sử dụng tài khoản thanh toán VNĐ tại ngân hàng/chi nhánh ngân hàng nước ngoài được phép kinh doanh ngoại hối tại Việt Nam, đảm bảo kiểm soát ngoại hối chặt chẽ.',
+  },
+  {
+    title: 'Tuân thủ AML/KYC & FATF Travel Rule',
+    detail: 'Bắt buộc định danh 100% nhà đầu tư (eKYC), sàng lọc địa chỉ ví rủi ro (KYT – Know Your Transaction) và lưu trữ dữ liệu truy vết giao dịch phục vụ giám sát phòng chống rửa tiền.',
+  },
+];
+
 export const BANKING_CASE_STUDIES = [
   {
     category: 'cross-border',
     categoryLabel: 'Chuyển tiền xuyên biên giới',
     institution: 'JPMorgan Chase (Kinexys / JPM Coin)',
     highlight: '>2,5–3 tỷ USD/ngày · Tích lũy >2,2 nghìn tỷ USD (2026)',
+    techStack: 'Permissioned EVM (Quorum / Kinexys Digital Payments) · Tiền gửi mã hóa 1:1 USD/EUR',
+    settlementSpeed: 'Tức thời 24/7 (<5 giây), hỗ trợ thanh toán theo điều kiện lập trình (Programmable Payments)',
+    vnBankTakeaway: 'Gợi mở mô hình Tokenized Deposit (tiền gửi mã hóa nội bộ) cho tập đoàn lớn có nhiều chi nhánh/đối tác tại Việt Nam & ASEAN.',
     points: [
       'Nền tảng Onyx đổi tên thành Kinexys, xử lý khối lượng thanh toán tổ chức khổng lồ mỗi ngày.',
       'JPM Coin (1 JPM Coin = 1 USD/EUR) thanh toán xuyên biên giới tức thời 24/7 cho các tập đoàn đa quốc gia và ngân hàng lớn (Goldman Sachs, BNP Paribas, DBS, Siemens...).',
@@ -628,6 +705,9 @@ export const BANKING_CASE_STUDIES = [
     categoryLabel: 'Chuyển tiền xuyên biên giới',
     institution: 'Ripple & Ripple Payments (RippleNet)',
     highlight: '>400 tổ chức · >55 quốc gia · Giảm 40–60% chi phí',
+    techStack: 'XRP Ledger (XRPL) · Mạng nhắn tin & thanh khoản theo nhu cầu (On-Demand Liquidity – ODL)',
+    settlementSpeed: '3–5 giây thanh toán ròng, loại bỏ nhu cầu khóa vốn trước tại tài khoản Nostro/Vostro',
+    vnBankTakeaway: 'TPBank đã tiên phong kết nối từ 2019 cho hành lang kiều hối Nhật Bản – Việt Nam; các NHTM có thể mở rộng sang hành lang Hàn Quốc, Đài Loan, Mỹ.',
     points: [
       'Kết nối hơn 400 tổ chức tài chính tại trên 55 quốc gia (Santander, Standard Chartered, SBI Remit...).',
       'Giải pháp On-Demand Liquidity (ODL) dùng XRP làm thanh khoản tức thời, cắt giảm 40–60% chi phí.',
@@ -639,6 +719,9 @@ export const BANKING_CASE_STUDIES = [
     categoryLabel: 'Chuyển tiền xuyên biên giới',
     institution: 'Circle (USDC)',
     highlight: 'Hợp tác Visa, Mastercard, Stripe, Grab',
+    techStack: 'Public Multi-chain (Ethereum, Solana, Base, Polygon) · CCTP (Cross-Chain Transfer Protocol)',
+    settlementSpeed: 'Vài giây đến <1 phút, 100% bảo chứng tiền mặt & T-Bills ngắn hạn kiểm toán định kỳ',
+    vnBankTakeaway: 'Khi hành lang pháp lý cho phép, kết nối cổng thanh toán thanh khoản USDC qua API giúp giảm chi phí kiều hối và thanh toán thương mại điện tử xuyên biên giới.',
     points: [
       'Mạng lưới thanh toán kiều hối và chuyển tiền xuyên biên giới toàn cầu dựa trên stablecoin USDC tuân thủ pháp lý.',
       'Tích hợp trực tiếp vào các cổng thanh toán truyền thống và siêu ứng dụng toàn cầu.',
@@ -649,6 +732,9 @@ export const BANKING_CASE_STUDIES = [
     categoryLabel: 'Thanh toán & Ngân hàng số',
     institution: 'DBS Bank (DBS Token Services)',
     highlight: 'Xử lý <10 giây · Ra mắt 10/2024, mở rộng 2025–2026',
+    techStack: 'Permissioned EVM tương thích Core Banking qua Open API · Smart Contract tự động',
+    settlementSpeed: '<10 giây cho luồng ngân quỹ đa tiền tệ & giải ngân tự động theo điều kiện',
+    vnBankTakeaway: 'Hình mẫu gần gũi nhất tại Đông Nam Á cho các NHTM Việt Nam: kết hợp ngân quỹ tập đoàn (Treasury Tokens) và điểm thưởng lập trình (Programmable Rewards).',
     points: [
       '3 sản phẩm cốt lõi: Treasury Tokens (giao dịch ngân quỹ đa tiền tệ 24/7), Conditional Payments (thanh toán có điều kiện qua hợp đồng thông minh), và Programmable Rewards (voucher số).',
       'Rút ngắn thời gian xử lý xuống dưới 10 giây, kết nối liên thông với Kinexys và các CBDC.',
@@ -659,6 +745,9 @@ export const BANKING_CASE_STUDIES = [
     categoryLabel: 'Thanh toán & Ngân hàng số',
     institution: 'Ngân hàng Trung ương Thụy Sĩ (SNB – Dự án Helvetia)',
     highlight: 'Wholesale CBDC liên ngân hàng',
+    techStack: 'SIX Digital Exchange (SDX) · Cơ chế Delivery-versus-Payment (DvP) nguyên tử bằng wCBDC',
+    settlementSpeed: 'Thanh toán nguyên tử tức thời (Atomic T+0) giữa tiền NHTW và trái phiếu số',
+    vnBankTakeaway: 'Minh chứng vai trò không thể thay thế của thanh toán liên ngân hàng bằng tiền ngân hàng trung ương bán buôn khi thị trường trái phiếu số hóa phát triển.',
     points: [
       'Ứng dụng thành công Wholesale CBDC trong thanh toán liên ngân hàng trên hạ tầng phân tán.',
       'Kết nối trực tiếp các định chế hàng đầu: UBS, Credit Suisse, Goldman Sachs, Citibank.',
@@ -669,6 +758,9 @@ export const BANKING_CASE_STUDIES = [
     categoryLabel: 'Thanh toán & Ngân hàng số',
     institution: 'Mastercard, HSBC & Wells Fargo',
     highlight: 'Thanh toán Stablecoin/CBDC & Giao dịch ngoại hối FX',
+    techStack: 'CipherTrace (Compliance/AML Analytics) & Mạng lưới thanh toán FX PvP (Payment-vs-Payment)',
+    settlementSpeed: 'Đối soát & thanh toán ngoại hối đa tiền tệ theo thời gian thực, loại bỏ rủi ro Herstatt',
+    vnBankTakeaway: 'Nhấn mạnh tầm quan trọng của công cụ giám sát giao dịch on-chain (KYT/AML) song hành cùng nghiệp vụ kinh doanh ngoại hối liên ngân hàng.',
     points: [
       'Mastercard mua lại CipherTrace để tăng cường tuân thủ, hỗ trợ thanh toán stablecoin & CBDC.',
       'HSBC & Wells Fargo ứng dụng blockchain để đối soát và thanh toán giao dịch ngoại hối (FX) song phương.',
@@ -679,6 +771,9 @@ export const BANKING_CASE_STUDIES = [
     categoryLabel: 'Token hóa tài sản (RWA) & Trái phiếu số',
     institution: 'BlackRock BUIDL & Franklin Templeton FOBXX',
     highlight: 'Tổng quy mô >2,5 tỷ USD (đến 2026)',
+    techStack: 'Chuẩn Token tuân thủ (Whitelist KYC on-chain) trên Ethereum, Polygon, Arbitrum, Avalanche',
+    settlementSpeed: 'Tính lãi hàng ngày, phân phối cổ tức tự động on-chain & chuyển đổi tức thời sang USDC 24/7',
+    vnBankTakeaway: 'Gợi ý mô hình phân phối chứng chỉ quỹ thị trường tiền tệ & trái phiếu kho bạc dưới dạng token cho khách hàng định chế và khách hàng ưu tiên (Private Banking).',
     points: [
       'Quỹ BUIDL (BlackRock phối hợp Securitize) và FOBXX (Franklin Templeton) dẫn đầu làn sóng quỹ token hóa.',
       'Token hóa trái phiếu kho bạc Mỹ, sinh lời trực tiếp hàng ngày dưới dạng token trên blockchain.',
@@ -689,6 +784,9 @@ export const BANKING_CASE_STUDIES = [
     categoryLabel: 'Token hóa tài sản (RWA) & Trái phiếu số',
     institution: 'Trái phiếu xanh kỹ thuật số Hồng Kông (HKSAR)',
     highlight: '~765 triệu USD (6 tỷ HKD) đa tiền tệ',
+    techStack: 'Nền tảng phát hành trái phiếu số (HSBC Orion) tích hợp hệ thống lưu ký trung tâm CMU',
+    settlementSpeed: 'Rút ngắn chu kỳ thanh toán phát hành từ T+5 xuống T+1, minh bạch báo cáo ESG thời gian thực',
+    vnBankTakeaway: 'Cơ hội trực tiếp cho BIDV và các ngân hàng tiên phong tài chính xanh phát hành Trái phiếu Xanh kỹ thuật số gắn với Trung tâm Tài chính Quốc tế TP.HCM / Đà Nẵng.',
     points: [
       'Chính quyền Hồng Kông phát hành thành công trái phiếu xanh kỹ thuật số đa tiền tệ (HKD, USD, EUR, RMB) trên blockchain.',
       'Tối ưu hóa quy trình phát hành, thanh toán gốc lãi và báo cáo ESG minh bạch.',
@@ -699,6 +797,9 @@ export const BANKING_CASE_STUDIES = [
     categoryLabel: 'Token hóa tài sản (RWA) & Trái phiếu số',
     institution: 'Bất động sản phân mảnh (RealT)',
     highlight: 'Sở hữu phân mảnh · Cổ tức thuê nhà hàng tuần bằng USDC',
+    techStack: 'Cấu trúc pháp nhân SPV/LLC + Token ERC-20 có danh sách trắng (KYC Whitelist) trên Gnosis/Ethereum',
+    settlementSpeed: 'Phân chia cổ tức tiền thuê tự động hàng tuần qua Smart Contract với mức đầu tư từ $50',
+    vnBankTakeaway: 'Cho thấy cấu trúc pháp lý SPV/ủy thác + lưu ký ngân hàng là chìa khóa để gắn chặt quyền sở hữu tài sản thực ngoài đời với token trên chuỗi khối.',
     points: [
       'Token hóa bất động sản thông qua pháp nhân LLC và RealToken trên blockchain.',
       'Cho phép nhà đầu tư sở hữu một phần bất động sản với vốn nhỏ và nhận tiền thuê hàng tuần bằng USDC.',

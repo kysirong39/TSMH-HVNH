@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Building2, CheckCircle2, Landmark, Scale, ShieldAlert, Users } from 'lucide-react';
 import {
   NQ05_ACTORS,
+  NQ05_COMPLIANCE_PILLARS,
   VIETNAM_ADOPTION,
   VIETNAM_POLICY_MILESTONES,
 } from '../data/presentationData';
@@ -357,6 +358,29 @@ export default function Section3Vietnam() {
                   ))}
                 </ul>
               </div>
+            </div>
+          </div>
+
+          {/* Expert Compliance & Risk Controls under Resolution 05 */}
+          <div className="mt-8 pt-6 border-t border-[#DAE4E3] space-y-4">
+            <div>
+              <div className="font-mono text-xs font-semibold text-[#006B68]">
+                Góc nhìn tuân thủ &amp; Quản trị rủi ro · Nghị quyết 05/2025/NQ-CP
+              </div>
+              <h4 className="mt-1 font-display text-lg font-bold text-[#042E2D]">
+                4 yêu cầu trọng yếu đối với định chế tham gia thị trường thí điểm
+              </h4>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {NQ05_COMPLIANCE_PILLARS.map((pillar, i) => (
+                <div key={pillar.title} className="p-4 rounded-xl bg-[#F8FAFA] border border-[#DAE4E3]">
+                  <span className="font-mono text-xs font-bold text-[#D49B1A]">0{i + 1}</span>
+                  <div className="mt-1 font-display text-sm font-bold text-[#042E2D]">
+                    {pillar.title}
+                  </div>
+                  <p className="mt-1.5 text-xs text-[#4A6361] leading-relaxed">{pillar.detail}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>

@@ -12,6 +12,7 @@ import {
   INFRASTRUCTURE_LAYERS,
   RECOMMENDATIONS,
 } from '../data/presentationData';
+import BankingUseCaseDemos from './BankingUseCaseDemos';
 
 export default function Section4Banking() {
   const [selectedLayerLevel, setSelectedLayerLevel] = useState<number>(3);
@@ -272,6 +273,9 @@ export default function Section4Banking() {
               );
             })}
           </div>
+
+          {/* Live Interactive Sandbox for the Selected Banking Use Case */}
+          <BankingUseCaseDemos activeUseCaseId={activeUseCaseId} />
         </div>
 
         {/* 4.4 Final Recommendations: Thận trọng & Từng bước (Page 31) */}
