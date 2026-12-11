@@ -1,5 +1,4 @@
-export const SOURCE_PDF_PATH =
-  '/assets/aistudio/4._T_i_s_n_m__ho__v___ng_d_ng_trong_ng_n_h_ng_-_Di_n_gi__Nguy_n_Th_nh_Long_-_Ph__tr__ng_ph_ng_CNTT_-_Trung_t_m_AI_____i_m_i_s_ng_t_o_d987f2cb.pdf';
+export const SOURCE_PDF_PATH = `${import.meta.env.BASE_URL}assets/aistudio/4._T_i_s_n_m__ho__v___ng_d_ng_trong_ng_n_h_ng_-_Di_n_gi__Nguy_n_Th_nh_Long_-_Ph__tr__ng_ph_ng_CNTT_-_Trung_t_m_AI_____i_m_i_s_ng_t_o_d987f2cb.pdf`;
 
 export const PRESENTATION_META = {
   title: 'Blockchain & Tài sản mã hóa và Tiềm năng ứng dụng cho các Ngân hàng Việt Nam',

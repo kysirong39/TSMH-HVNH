@@ -246,7 +246,7 @@ export default function Section2Trends() {
               </div>
 
               <div className="mt-6 h-[290px] w-full">
-                <ResponsiveContainer width="100%" height="100%">
+                <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                   <LineChart data={PAYMENT_VOLUME_DATA} margin={{ top: 10, right: 16, left: 0, bottom: 4 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#DAE4E3" />
                     <XAxis dataKey="year" tick={{ fontSize: 12, fill: '#4A6361' }} />
@@ -336,7 +336,7 @@ export default function Section2Trends() {
               </div>
 
               <div className="mt-5 h-[290px] w-full">
-                <ResponsiveContainer width="100%" height="100%">
+                <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                   <BarChart data={visibleCitiData} margin={{ top: 10, right: 12, left: 0, bottom: 4 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#DAE4E3" />
                     <XAxis dataKey="year" tick={{ fontSize: 11, fill: '#4A6361' }} />
@@ -407,7 +407,7 @@ export default function Section2Trends() {
 
           <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 h-[340px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
+              <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                 <BarChart data={TOKENIZATION_BCG_DATA} margin={{ top: 12, right: 12, left: 0, bottom: 4 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#DAE4E3" />
                   <XAxis dataKey="year" tick={{ fontSize: 12, fill: '#4A6361' }} />
