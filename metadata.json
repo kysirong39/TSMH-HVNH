@@ -1,0 +1,6 @@
+{
+  "name": "Blockchain & Tài sản mã hóa cho Ngân hàng Việt Nam",
+  "description": "Bản trình bày tương tác chuyên đề lớp MIS – Học Viện Ngân hàng: Công nghệ Blockchain, Tài sản mã hóa, xu hướng toàn cầu, khung pháp lý Việt Nam và tiềm năng ứng dụng cho ngân hàng.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
